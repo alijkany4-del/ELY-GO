@@ -1,0 +1,43 @@
+
+name: Build ELY GO
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+
+      - name: Generate platforms
+        run: flutter create --platforms=android,web .
+
+      - name: Install packages
+        run: flutter pub get
+
+      - name: Check code
+        run: flutter analyze
+
+      - name: Build Android
+        run: flutter build apk --release
+
+      - name: Build Web
+        run: flutter build web --release
+
+      - name: Save builds
+        uses: actions/upload-artifact@v4
+        with:
+          name: ELY-GO-Builds
+          path: |
+            build/app/outputs/flutter-apk/app-release.apk
+            build/web/
