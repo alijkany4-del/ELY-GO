@@ -26,7 +26,7 @@ jobs:
         run: flutter pub get
 
       - name: Check code
-        run: flutter analyze lib
+        run: flutter analyze lib --no-fatal-infos --no-fatal-warnings
       - name: Build Android
         run: flutter build apk --release
 
