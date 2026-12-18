@@ -20,7 +20,7 @@ jobs:
           channel: stable
 
       - name: Generate platforms
-        run: flutter create --platforms=android,web .
+        run: flutter create . --platforms=android,ios,web
 
       - name: Install packages
         run: flutter pub get
